@@ -1,0 +1,18 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>About - {{ school_name }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/site.css' %}" rel="stylesheet">
+  </head>
+  <body>
+    <div class="container py-5">
+      <h1>About {{ school_name }}</h1>
+      <p>Welcome to {{ school_name }}, located at {{ school_address }}. We are committed to providing high-quality education to our students.</p>
+      <a href="/" class="btn btn-primary">Home</a>
+    </div>
+  </body>
+</html>

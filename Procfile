@@ -1,0 +1,1 @@
+web: gunicorn mpss.wsgi --log-file -

@@ -1,0 +1,64 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>{{ school_name }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/site.css' %}" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+      <div class="container">
+        <a class="navbar-brand" href="/">{{ school_name }}</a>
+        <div>
+          <small>{{ school_address }}</small><br>
+          <small>{{ school_email }}</small>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="container text-center text-white">
+        <h1 class="display-5">{{ school_name }}</h1>
+        <p class="lead">Sheetalnagar-10, Nepalgunj — Quality education for all.</p>
+        <a href="/about/" class="btn btn-light">Learn more</a>
+      </div>
+    </header>
+
+    <main class="container my-4">
+      <div class="row">
+        <div class="col-md-8">
+          <h3>Latest Notices</h3>
+          <ul class="list-group">
+            {% for n in notices %}
+              <li class="list-group-item">
+                <strong>{{ n.title }}</strong> — <small>{{ n.created_at|date:"M d, Y" }}</small>
+                <div>{{ n.body|truncatewords:20 }}</div>
+              </li>
+            {% empty %}
+              <li class="list-group-item">No notices yet.</li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3>School Stats</h3>
+          <ul class="list-group">
+            <li class="list-group-item">Students: {{ stats.students }}</li>
+            <li class="list-group-item">Teachers: {{ stats.teachers }}</li>
+            <li class="list-group-item">Classes: {{ stats.classes }}</li>
+            <li class="list-group-item">Pending Fee Records: {{ stats.pending_fees }}</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-light py-3">
+      <div class="container text-center">
+        <p class="mb-0">{{ school_name }} — {{ school_address }} — {{ school_email }}</p>
+      </div>
+    </footer>
+
+  </body>
+</html>
